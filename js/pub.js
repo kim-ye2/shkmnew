@@ -23,7 +23,7 @@ $(function(){
         scrollPos = $(window).scrollTop();
         $('#menuArea').stop().fadeIn(300, function(){
             $('.menuList').css('right', '0');
-        });    
+        });
     });
 
 
@@ -52,6 +52,60 @@ $(function(){
             $sMenu.slideUp(0).slideDown(300);
             $(this).addClass('active');
         }
+    });
+
+
+    // 메인 - 클리닉 소개 슬라이드 + 탭 연동
+    if($('.clinic_slide').length){
+        var $clinic = $('.clinic_slide');
+        var $clinicTab = $('.section03 .clinic_tab li');
+
+        $clinic.slick({
+            centerMode: true,
+            centerPadding: '0px',
+            variableWidth: true,
+            slidesToShow: 1,
+            infinite: true,
+            speed: 600,
+            dots: false,
+            arrows: true,
+            autoplay: false
+        });
+
+        $clinic.on('beforeChange', function(event, slick, currentSlide, nextSlide){
+            $clinicTab.removeClass('on').eq(nextSlide).addClass('on');
+        });
+
+        $clinicTab.find('a').on('click', function(e){
+            e.preventDefault();
+            $clinic.slick('slickGoTo', $(this).parent().index());
+        });
+    }
+
+
+    // 메인 - 의료진 소개 슬라이드
+    if($('.doctor_slide').length){
+        $('.doctor_slide').slick({
+            variableWidth: true,
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            infinite: true,
+            speed: 600,
+            dots: false,
+            arrows: true,
+            prevArrow: $('.section04 .doctor_arrows .prev'),
+            nextArrow: $('.section04 .doctor_arrows .next'),
+            autoplay: true,
+            autoplaySpeed: 4000,
+            pauseOnHover: true
+        });
+    }
+
+
+    // 슬라이더 적용 후 AOS 위치 재계산 (슬라이더 적용 전 높이로 계산되는 문제 방지)
+    if(typeof AOS !== 'undefined'){ AOS.refresh(); }
+    $(window).on('load', function(){
+        if(typeof AOS !== 'undefined'){ AOS.refresh(); }
     });
 
 
